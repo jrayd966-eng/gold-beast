@@ -21,9 +21,9 @@ button{background:#FFD700;color:#000;border:none;padding:15px 25px;border-radius
 </div><script>
 async function load(){
 try{
-let r=await fetch('https://www.gold-api.com/api/XAU/USD');
+let r=await fetch('https://data-asg.goldprice.org/dbXRates/USD');
 let d=await r.json();
-let p=d.price;
+let p=d.items[0].xauPrice;;
 document.getElementById('price').textContent='$'+p.toFixed(2);
 document.getElementById('time').textContent='اخر تحديث: '+new Date().toLocaleTimeString('ar-IQ');
 }catch(e){
